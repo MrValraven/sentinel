@@ -1,0 +1,95 @@
+/* ============================================================
+   SENTINEL — decision walkthrough
+   ============================================================ */
+.wf-sec { background: var(--paper); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+
+.wf { font-size: 14px; }
+
+.wf-play {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-2); background: var(--paper); border: 1px solid var(--hairline-2);
+  border-radius: 100px; padding: 5px 11px 5px 9px; cursor: pointer; transition: all 140ms ease;
+}
+.wf-play:hover { border-color: var(--ink-3); color: var(--ink); }
+.wf-play svg { fill: currentColor; }
+
+/* progress segments */
+.wf-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--hairline); }
+.wf-seg { height: 4px; border-radius: 100px; background: var(--hairline); border: none; padding: 0; cursor: pointer; overflow: hidden; position: relative; }
+.wf-seg-fill { position: absolute; inset: 0; width: 0; background: var(--oxblood); border-radius: 100px; transition: width 500ms ease; }
+.wf-seg.on .wf-seg-fill { width: 100%; }
+.wf-seg.active .wf-seg-fill { background: var(--oxblood); }
+
+.wf-body { display: grid; grid-template-columns: 232px 1fr; }
+
+/* step rail */
+.wf-rail { list-style: none; margin: 0; padding: 18px 0; border-right: 1px solid var(--hairline); background: var(--paper-2); }
+.wf-rail-item { position: relative; }
+.wf-rail-item button {
+  display: flex; align-items: center; gap: 13px; width: 100%; text-align: left;
+  background: none; border: none; cursor: pointer; padding: 13px 20px; font-family: inherit;
+  transition: background 130ms ease;
+}
+.wf-rail-item button:hover { background: oklch(0.205 0.012 60 / 0.03); }
+.wf-rail-n {
+  width: 28px; height: 28px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11px; letter-spacing: 0.02em;
+  border: 1px solid var(--hairline-2); color: var(--ink-3); background: var(--paper);
+  transition: all 200ms ease;
+}
+.wf-rail-t { font-family: var(--serif); font-size: 18px; color: var(--ink-3); transition: color 200ms ease; }
+.wf-rail-item.active .wf-rail-n { background: var(--oxblood); border-color: var(--oxblood); color: var(--paper); }
+.wf-rail-item.active .wf-rail-t { color: var(--ink); }
+.wf-rail-item.past .wf-rail-n { border-color: var(--oxblood); color: var(--oxblood); }
+.wf-rail-item.active::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--oxblood); }
+
+/* stage */
+.wf-stage { padding: 26px 28px 22px; min-height: 360px; display: flex; flex-direction: column; }
+.wf-quote { font-family: var(--serif); font-size: clamp(20px, 2.1vw, 26px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+.wf-meta { margin-top: 10px; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 18px; border-bottom: 1px solid var(--hairline); }
+
+.wf-panel { padding-top: 20px; flex: 1; animation: wfPanel 420ms cubic-bezier(.2,.7,.2,1); }
+@keyframes wfPanel { from { transform: translateY(8px); } to { transform: none; } }
+
+.wf-grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; }
+.wf-side { display: flex; flex-direction: column; gap: 14px; }
+.wf-side-p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+
+.wf-flag { align-self: flex-start; font-size: 10px; letter-spacing: 0.08em; color: var(--oxblood); background: oklch(0.420 0.110 25 / 0.07); padding: 5px 10px; border-radius: 4px; }
+
+.wf-rationale {
+  margin-top: 14px; font-size: 14.5px; line-height: 1.6; color: var(--ink);
+  border: 1px solid var(--hairline-2); border-left: 2px solid var(--oxblood);
+  border-radius: var(--radius-sm); padding: 14px 15px; background: var(--paper); min-height: 92px;
+}
+.tw-caret { color: var(--oxblood); opacity: 0; }
+.tw-caret.on { animation: caret 900ms steps(1) infinite; }
+@keyframes caret { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+
+.wf-rev { display: flex; align-items: center; gap: 11px; padding: 11px 13px; border: 1px solid var(--hairline); border-radius: var(--radius-sm); background: var(--paper); }
+.wf-rev.done { border-color: oklch(0.470 0.090 150 / 0.4); background: oklch(0.470 0.090 150 / 0.05); }
+.wf-rev-spacer { flex: 1; }
+.wf-rev-meta { display: flex; flex-direction: column; gap: 2px; }
+.wf-rev-name { font-size: 14px; color: var(--ink); }
+.wf-rev-role { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+
+.wf-published, .wf-consensus { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: oklch(0.470 0.090 150); margin-top: 16px; }
+.wf-consensus { color: var(--teal); margin-top: 4px; padding: 11px 13px; background: var(--teal-soft); border-radius: var(--radius-sm); text-align: center; }
+.wf-published { display: inline-block; padding: 9px 13px; background: oklch(0.470 0.090 150 / 0.1); border-radius: var(--radius-sm); }
+
+.wf-audit { padding-top: 6px; }
+.wf-ledger-row { animation: wfLedger 460ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes wfLedger { from { transform: translateX(-8px); } to { transform: none; } }
+
+.wf-note { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 12px; letter-spacing: 0.02em; color: var(--ink-3); line-height: 1.5; }
+.wf-note-role { color: var(--oxblood); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 8px; }
+
+@media (max-width: 820px) {
+  .wf-body { grid-template-columns: 1fr; }
+  .wf-rail { display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--hairline); padding: 12px; gap: 6px; }
+  .wf-rail-item button { padding: 8px 12px; white-space: nowrap; }
+  .wf-rail-item.active::before { display: none; }
+  .wf-grid2 { grid-template-columns: 1fr; gap: 18px; }
+  .wf-stage { min-height: 0; }
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(echo \"===CHAT1 head===\" && head -40 \"/tmp/sentinel-design/sentinel-landing-page/chats/chat1.md\")",
+      "Read(//private/tmp/sentinel-design/sentinel-landing-page/chats/**)",
+      "Bash(npm run *)"
+    ]
+  }
+}
